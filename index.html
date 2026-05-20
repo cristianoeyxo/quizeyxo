@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0a0a0a">
+<title>Como sua marca está nessa conversa toda? — Eyxo</title>
+<meta name="description" content="Diagnóstico em 8 perguntas para entender que tipo de conteúdo sua marca está colocando no mundo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0a0a;
+    --bg-2: #141414;
+    --azul: #1A1AFF;
+    --branco: #ffffff;
+    --cinza: #999999;
+    --cinza-escuro: #555;
+    --borda: rgba(255,255,255,0.12);
+  }
+
+  html, body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--branco);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-height: 100vh;
+  }
+
+  /* Grid de fundo igual ao card 1 */
+  body {
+    background-image:
+      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 56px 56px;
+    background-position: center top;
+    padding: 0;
+  }
+
+  .container { max-width: 560px; margin: 0 auto; padding: 28px 22px 50px; position: relative; }
+
+  /* Tag de marca topo (igual ao "CONTENT DRIVEN BRANDS") */
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    color: rgba(255,255,255,0.55);
+    text-transform: uppercase;
+    padding-bottom: 24px;
+    border-bottom: 0.5px solid var(--borda);
+    margin-bottom: 32px;
+  }
+  .topbar span { font-weight: 500; }
+
+  /* Cabeçalho */
+  .header { margin-bottom: 28px; }
+  .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--azul);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    font-weight: 600;
+  }
+  .title {
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.08;
+    margin-bottom: 14px;
+    letter-spacing: -0.02em;
+  }
+  .title .hl {
+    background: var(--azul);
+    padding: 0 6px;
+    display: inline-block;
+  }
+  .sub {
+    font-size: 14px;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.6;
+    max-width: 460px;
+  }
+
+  /* Progresso */
+  .progress-bar {
+    height: 3px;
+    background: rgba(255,255,255,0.08);
+    margin: 28px 0;
+    overflow: hidden;
+    position: relative;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--azul);
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+
+  /* Pergunta */
+  .question-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--azul);
+    margin-bottom: 14px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .question-text {
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 28px;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+  .question-text::before {
+    content: "↘";
+    color: var(--azul);
+    margin-right: 8px;
+    font-weight: 400;
+  }
+
+  /* Opções - estilo "card do Instagram" */
+  .options { display: flex; flex-direction: column; gap: 10px; }
+  .option-btn {
+    width: 100%;
+    text-align: left;
+    padding: 18px 20px;
+    background: var(--bg-2);
+    border: 1px solid var(--borda);
+    color: var(--branco);
+    font-size: 15px;
+    line-height: 1.5;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+    -webkit-tap-highlight-color: transparent;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .option-btn::before {
+    content: "";
+    width: 14px;
+    height: 14px;
+    border: 1.5px solid rgba(255,255,255,0.4);
+    border-radius: 50%;
+    flex-shrink: 0;
+    transition: all 0.15s ease;
+  }
+  .option-btn:hover {
+    background: var(--azul);
+    border-color: var(--azul);
+  }
+  .option-btn:hover::before {
+    border-color: rgba(255,255,255,0.9);
+  }
+  .option-btn:active {
+    transform: scale(0.985);
+  }
+
+  /* Ações */
+  .quiz-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 28px;
+    gap: 12px;
+  }
+  .back-btn {
+    background: transparent;
+    border: none;
+    color: rgba(255,255,255,0.6);
+    font-size: 14px;
+    cursor: pointer;
+    padding: 10px 0;
+    font-family: inherit;
+  }
+  .back-btn:disabled { opacity: 0.25; cursor: not-allowed; }
+  .progress-text {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.1em;
+  }
+
+  /* Resultado */
+  .result-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--azul);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    font-weight: 600;
+  }
+  .result-emoji {
+    font-size: 64px;
+    margin-bottom: 18px;
+    line-height: 1;
+  }
+  .result-title {
+    font-size: 38px;
+    font-weight: 700;
+    margin-bottom: 22px;
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+  }
+  .result-title-hl {
+    background: var(--azul);
+    padding: 0 8px;
+    display: inline-block;
+  }
+  .result-body {
+    font-size: 16px;
+    line-height: 1.7;
+    margin-bottom: 28px;
+    color: rgba(255,255,255,0.85);
+  }
+
+  /* Bloco "Por onde começar" - estilo card azul Eyxo */
+  .result-next {
+    background: var(--azul);
+    padding: 22px 22px;
+    margin-bottom: 32px;
+    position: relative;
+  }
+  .result-next-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: rgba(255,255,255,0.85);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    font-weight: 600;
+    border-top: 1px solid rgba(255,255,255,0.4);
+    padding-top: 14px;
+  }
+  .result-next-text {
+    font-size: 17px;
+    line-height: 1.5;
+    color: var(--branco);
+    font-weight: 500;
+  }
+  .result-next::before {
+    content: "↘";
+    position: absolute;
+    top: 22px;
+    right: 22px;
+    font-size: 24px;
+    color: rgba(255,255,255,0.6);
+  }
+
+  /* Card de contato */
+  .lead-card {
+    border-top: 0.5px solid var(--borda);
+    padding-top: 28px;
+    margin-bottom: 18px;
+  }
+  .lead-title {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    letter-spacing: -0.01em;
+  }
+  .lead-sub {
+    font-size: 14px;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 20px;
+    line-height: 1.5;
+  }
+  .lead-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 18px 20px;
+    background: var(--branco);
+    color: var(--bg);
+    border: none;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    text-decoration: none;
+    transition: all 0.15s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .lead-link:hover { background: var(--azul); color: var(--branco); }
+  .lead-link:active { transform: scale(0.99); }
+  .lead-link span:last-child {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    margin-left: 12px;
+  }
+
+  .restart-btn {
+    display: block;
+    width: 100%;
+    padding: 14px 16px;
+    background: transparent;
+    border: 1px solid var(--borda);
+    font-size: 13px;
+    cursor: pointer;
+    color: rgba(255,255,255,0.6);
+    font-family: 'JetBrains Mono', monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-top: 12px;
+  }
+  .restart-btn:hover { background: var(--bg-2); color: var(--branco); }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    margin-top: 50px;
+    padding-top: 28px;
+    border-top: 0.5px solid var(--borda);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 0.18em;
+  }
+  .footer strong { color: var(--azul); font-weight: 600; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  #quiz-body > * { animation: fadeIn 0.35s ease; }
+
+  @media (max-width: 380px) {
+    .container { padding: 24px 18px 40px; }
+    .title { font-size: 28px; }
+    .question-text { font-size: 19px; }
+    .option-btn { padding: 16px 18px; font-size: 14px; }
+    .result-title { font-size: 32px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="topbar">
+    <span>CONTENT</span>
+    <span>DRIVEN</span>
+    <span>BRANDS</span>
+  </div>
+
+  <div id="quiz-root">
+    <div class="header" id="header">
+      <p class="eyebrow">Eyxo · Diagnóstico</p>
+      <h1 class="title">Como sua marca está nessa <span class="hl">conversa toda?</span></h1>
+      <p class="sub">8 perguntas, 2 minutos. Pra você se localizar — sem julgamento.</p>
+    </div>
+    <div class="progress-bar" id="progress-wrap"><div class="progress-fill" id="progress"></div></div>
+    <div id="quiz-body"></div>
+  </div>
+
+  <div class="footer">
+    <strong>EYXO</strong>
+  </div>
+
+</div>
+
+<script>
+(function() {
+  const questions = [
+    { q: "Quando seu time senta pra pensar o conteúdo da semana, a pergunta de partida é mais parecida com:",
+      opts: [["\"O que a gente posta?\"", 1], ["\"O que está bombando que dá pra surfar?\"", 2], ["\"Como a gente prende mais atenção?\"", 3], ["\"O que a gente tem a dizer agora?\"", 4]] },
+    { q: "Sobre o gancho dos 3 primeiros segundos:",
+      opts: [["Não trabalhamos isso de forma estruturada", 1], ["É o que mais importa — sem gancho, morre", 3], ["Tentamos, mas sem fórmula fixa", 2], ["Importa, mas o gancho tem que entregar o que promete", 4]] },
+    { q: "Quando um conteúdo viraliza, o time comemora porque:",
+      opts: [["Bateu meta de alcance", 2], ["Engajamento estourou", 3], ["A gente quase nunca viraliza", 1], ["A audiência respondeu ao que a gente quis dizer", 4]] },
+    { q: "Se você abrisse seu feed agora e olhasse pros últimos 10 posts da sua marca, sua reação honesta seria:",
+      opts: [["\"Tá publicado, missão cumprida\"", 1], ["\"Tá performando, então tá bom\"", 3], ["\"Tem coisa boa e tem enchimento\"", 2], ["\"Eu mostraria isso com orgulho\"", 4]] },
+    { q: "Quanto do seu conteúdo você consumiria se não trabalhasse na marca?",
+      opts: [["Quase nada", 1], ["Uma parte, o resto é pra cumprir calendário", 2], ["A maior parte — a gente cuida disso", 4], ["Tudo prende, mas eu mesmo sairia sem lembrar", 3]] },
+    { q: "Quando uma pauta sensível ou interessante surge na categoria, sua marca:",
+      opts: [["Geralmente fica de fora", 1], ["Entra com algo leve, sem se comprometer", 2], ["Entra rápido pra surfar o momento", 3], ["Entra quando tem algo próprio pra dizer", 4]] },
+    { q: "Sobre métrica: o que mais te diz se o conteúdo funcionou?",
+      opts: [["Volume publicado e consistência", 1], ["Alcance e impressões", 2], ["Engajamento e tempo de tela", 3], ["O que sobra: busca pela marca, conversa nos comentários, recomendação espontânea", 4]] },
+    { q: "Se sua marca sumisse das redes por 60 dias, o que aconteceria?",
+      opts: [["Provavelmente ninguém ia notar", 1], ["Cairia o engajamento, mas o negócio seguiria", 2], ["Uma audiência fiel sentiria falta", 4], ["A gente perderia tração no algoritmo", 3]] }
+  ];
+
+  function diagnose(answers) {
+    const counts = {1:0, 2:0, 3:0, 4:0};
+    answers.forEach(a => counts[a]++);
+    let max = 0;
+    for (let k = 1; k <= 4; k++) if (counts[k] > max) max = counts[k];
+    for (let k = 4; k >= 1; k--) if (counts[k] === max) return k;
+    return 1;
+  }
+
+  const results = {
+    1: { emoji: "👻", title: "Marca Fora<br/>da Conversa",
+      body: "Sua marca não está consumindo nem construindo — está ausente. Não disputa tempo de tela porque nem chega no feed. O dilema de quem produz conteúdo ainda nem te alcançou.",
+      next: "Definir uma estratégia antes de qualquer calendário. Sobre o que sua marca tem algo a dizer?" },
+    2: { emoji: "🗣️", title: "Marca que<br/>Fala Sozinha",
+      body: "Sua marca publica, cumpre calendário, aparece. Mas é monólogo — volume não virou relevância. Não chega a sequestrar nem a construir: passa.",
+      next: "Menos publicação, mais densidade. Trocar calendário cheio por poucos formatos com algo de real pra oferecer." },
+    3: { emoji: "🪤", title: "Marca que <span class='result-title-hl'>Consome</span> o Tempo",
+      body: "Sua marca domina o jogo do engajamento. Gancho afiado, scroll que prende, métricas em alta. Mas o que prende não é necessariamente o que sobra.",
+      next: "Auditar a régua. Do engajamento que vocês celebram, quanto vira lembrança, conversa, recomendação? E quanto evapora junto com o scroll?" },
+    4: { emoji: "📡", title: "Marca que <span class='result-title-hl'>Constrói</span> com o Tempo",
+      body: "Sua marca não compete por scroll — disputa atenção como interlocutor relevante. Tem POV, conteúdo que sobra, gente que volta sozinha. Está exercendo o tal papel cultural.",
+      next: "O risco agora é complacência editorial. Tratar a conversa como veículo trata: pauta arrojada, coragem de provocar." }
+  };
+
+  let current = 0;
+  const answers = [];
+  const body = document.getElementById('quiz-body');
+  const progress = document.getElementById('progress');
+
+  function renderQuestion() {
+    const q = questions[current];
+    const pct = (current / questions.length) * 100;
+    progress.style.width = pct + '%';
+    body.innerHTML = `
+      <p class="question-num">${String(current + 1).padStart(2,'0')} / ${String(questions.length).padStart(2,'0')}</p>
+      <p class="question-text">${q.q}</p>
+      <div class="options">
+        ${q.opts.map(o => `<button class="option-btn" data-score="${o[1]}"><span>${o[0]}</span></button>`).join('')}
+      </div>
+      <div class="quiz-actions">
+        <button class="back-btn" id="back-btn" ${current === 0 ? 'disabled' : ''}>← Voltar</button>
+        <span class="progress-text">${Math.round(pct).toString().padStart(2,'0')}%</span>
+      </div>
+    `;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    body.querySelectorAll('.option-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        answers[current] = parseInt(btn.dataset.score, 10);
+        current++;
+        if (current >= questions.length) renderResult();
+        else renderQuestion();
+      });
+    });
+    document.getElementById('back-btn').addEventListener('click', () => {
+      if (current > 0) { current--; renderQuestion(); }
+    });
+  }
+
+  function renderResult() {
+    progress.style.width = '100%';
+    const r = results[diagnose(answers)];
+    document.getElementById('header').style.display = 'none';
+    document.getElementById('progress-wrap').style.display = 'none';
+    body.innerHTML = `
+      <div>
+        <p class="result-eyebrow">Seu diagnóstico</p>
+        <div class="result-emoji">${r.emoji}</div>
+        <h1 class="result-title">${r.title}</h1>
+        <p class="result-body">${r.body}</p>
+        <div class="result-next">
+          <p class="result-next-label">Por onde começar</p>
+          <p class="result-next-text">${r.next}</p>
+        </div>
+        <div class="lead-card">
+          <p class="lead-title">Vamos seguir a conversa?</p>
+          <p class="lead-sub">Se quiser destrinchar esse diagnóstico com a gente, é só chamar.</p>
+          <a class="lead-link" href="https://eyxo.com.br/contato/" target="_blank" rel="noopener">
+            <span>Falar com a Eyxo</span>
+            <span>→</span>
+          </a>
+        </div>
+        <button class="restart-btn" id="restart">↺ Refazer o quiz</button>
+      </div>
+    `;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    document.getElementById('restart').addEventListener('click', () => {
+      current = 0; answers.length = 0;
+      document.getElementById('header').style.display = '';
+      document.getElementById('progress-wrap').style.display = '';
+      renderQuestion();
+    });
+  }
+
+  renderQuestion();
+})();
+</script>
+
+</body>
+</html>
